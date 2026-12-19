@@ -27,10 +27,12 @@
   <circle cx="430" cy="188" r="2" fill="#9fe8e0" opacity="0.5"/>
   <circle cx="84" cy="232" r="2" fill="#9fe8e0" opacity="0.4"/>
   <circle cx="168" cy="72" r="2" fill="#e8dcc0" opacity="0.35"/>
+  <!-- well glow and opening -->
   <ellipse cx="256" cy="392" rx="176" ry="62" fill="url(#glow)"/>
   <ellipse cx="256" cy="392" rx="118" ry="34" fill="#05070c" stroke="url(#rim)" stroke-width="16"/>
   <ellipse cx="256" cy="397" rx="84" ry="21" fill="#0c3340"/>
   <ellipse cx="256" cy="397" rx="84" ry="21" fill="url(#glow)" opacity="0.9"/>
+  <!-- falling tear -->
   <ellipse cx="256" cy="224" rx="112" ry="112" fill="url(#glow)" opacity="0.55"/>
   <path d="M256 96 C 288 152, 322 198, 322 242 A 66 66 0 0 1 190 242 C 190 198, 224 152, 256 96 Z"
         fill="url(#tear)" stroke="#eafcff" stroke-width="6" stroke-opacity="0.55"/>
