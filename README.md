@@ -68,9 +68,14 @@ original stats, 3 floors with their themes, procedural rooms, 8 enemy types,
 3 bosses, melee and bow combat, dash, pickups, doors, portals, unlocks and a
 save file. All drawn in code, no image files.
 
+Get the remake APK: **Actions** -> **Build Remake APK** -> **Run workflow**,
+then download **Tearwell-remake-debug-apk** from the finished run. The app is
+named "Tearwell Remake" on the phone. The build runs by itself on every push
+that changes `godot_project/`.
+
 What is not in the remake yet: relics and item synergies, sound and music,
-shops and special rooms, more boss attacks, detailed hero sprites, and a
-build workflow for a remake APK. Details are in `godot_project/README.md`.
+shops and special rooms, more boss attacks, and detailed hero sprites.
+Details are in `godot_project/README.md`.
 
 Tests: `godot --headless --path godot_project -s res://tests/smoke.gd`
 (42 checks) and `... -s res://tests/draw_check.gd`.
@@ -87,7 +92,9 @@ Tests: `godot --headless --path godot_project -s res://tests/smoke.gd`
 | `tools/` | Game download script and icon script |
 | `export_presets.cfg` | Android export settings for the wrapper |
 | `.github/workflows/android.yml` | Cloud APK build (wrapper) |
+| `.github/workflows/remake-android.yml` | Cloud APK build (remake) |
 | `godot_project/` | The full Godot remake (own `project.godot`, scripts, tests) |
+| `godot_project/export_presets.cfg` | Remake Android export settings |
 
 ## Changing details
 

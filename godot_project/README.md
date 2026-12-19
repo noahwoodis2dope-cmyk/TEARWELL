@@ -46,9 +46,25 @@ the "web game in a Godot app" APK. This folder is the remake.
 - Chests, the mimic, thief, and the other enemy and boss attacks.
 - Hero visuals: the remake draws simple pixel figures; the web game has
   detailed animated sprites and poses.
-- A GitHub build workflow for the remake APK (the repo workflow still builds
-  the wrapper app from the top-level project).
 - A test on a real phone.
+
+## Get the remake APK from GitHub (no PC needed)
+
+1. Open the repository on GitHub.
+2. Tap **Actions**.
+3. Tap **Build Remake APK** on the left.
+4. Tap **Run workflow** on the right. Keep branch **main**. Tap the green
+   **Run workflow** button.
+5. Wait about 3 minutes. Open the finished run (green tick).
+6. Scroll to **Artifacts** and tap **Tearwell-remake-debug-apk** to download it.
+7. Unzip the download. Inside is `Tearwell-remake-debug.apk`.
+
+The app is named **Tearwell Remake** on the phone, so it can sit next to the
+old wrapper app. The build also starts by itself on every push that changes
+something in `godot_project/`.
+
+To install: copy the APK to your phone, tap it, and allow "Install unknown
+apps" when Android asks. The debug APK is about 55 MB.
 
 ## Run and test it
 
@@ -76,6 +92,7 @@ godot --headless --path godot_project -s res://tests/draw_check.gd  # runs every
 | `tests/smoke.gd` | Headless test of a full run |
 | `tests/draw_check.gd` | Headless test that runs the draw code in every screen |
 | `icon.svg` | App icon (vector) |
+| `export_presets.cfg` | Android export settings (app id `com.tearwell.remake`, name "Tearwell Remake") |
 
 ## How it was checked
 
@@ -86,5 +103,10 @@ godot --headless --path godot_project -s res://tests/draw_check.gd  # runs every
   select, every room type, the boss fight, the pause screen and the end
   screen with no script errors.
 
-Not checked: how it looks and feels on a real phone (no screen here), and
-sound (not built yet).
+The Android build was tested on a Linux machine with Godot 4.5.2: it made a
+55 MB debug APK, signed it, and the APK has the app id `com.tearwell.remake`,
+the name "Tearwell Remake", the icon, and arm64-v8a and armeabi-v7a code.
+The same steps run in the GitHub workflow `.github/workflows/remake-android.yml`.
+
+Not checked: how it looks and feels on a real phone (no screen here). The APK
+was not installed on a phone or emulator, and sound is not built yet.
