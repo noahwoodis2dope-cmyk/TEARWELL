@@ -2,7 +2,8 @@ name: Build Remake APK
 
 # Builds a debug APK of the Godot remake (the godot_project/ folder) in the cloud.
 # Start it by hand: Actions -> Build Remake APK -> Run workflow.
-# Download: open the finished run, scroll to Artifacts -> Tearwell-remake-debug-apk.
+# Download: Releases -> "Tearwell Remake - test build" -> Tearwell-remake-debug.apk.
+# The same APK is also on the run page, under Artifacts (as a ZIP file).
 
 on:
   push:
@@ -11,6 +12,9 @@ on:
       - "godot_project/**"
       - ".github/workflows/remake-android.yml"
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -105,3 +109,20 @@ jobs:
         with:
           name: Tearwell-remake-debug-apk
           path: godot_project/build/Tearwell-remake-debug.apk
+
+      - name: Put APK in Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          APK=godot_project/build/Tearwell-remake-debug.apk
+          TAG=remake-latest
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" \
+              --target "$GITHUB_SHA" \
+              --title "Tearwell Remake - test build" \
+              --notes "Test build of the Tearwell remake. Tap Tearwell-remake-debug.apk under Assets to download it. Then open the file on your phone to install the app." \
+              --prerelease
+          fi
