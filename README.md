@@ -1,15 +1,13 @@
 # Tearwell for Android (Godot)
 
-This repository is a complete Godot 4.5 project that builds an Android app for
-**Tearwell**. Godot is the app shell. The original game (all 11 heroes, 10
-dungeons, saves, touch controls, settings, gamepad support) runs offline inside
-a full-screen Android WebView, unchanged.
+This repository holds two Godot projects for **Tearwell**:
 
-> This is not a rewrite of the game into GDScript. Rewriting about 1 MB of game
-> code into Godot would be a full remake. This project gives you a real Godot
-> Android app, with the game running offline inside it.
+| Folder | What it is |
+| --- | --- |
+| top level (`project.godot`, `main.tscn`, `main.gd`, `addons/`, `android-plugin/`) | The Android app that wraps the original web game. The GitHub build makes this APK. It works now. |
+| `godot_project/` | The **full Godot remake** written in GDScript: heroes, dungeons, combat, enemies, bosses, saves. First playable version. See `godot_project/README.md`. |
 
-## Start a new APK build (no PC needed)
+## Start a new APK build of the wrapper app (no PC needed)
 
 1. Open the repository on GitHub.
 2. Tap **Actions**.
@@ -27,7 +25,7 @@ apps" when Android asks. The debug APK is large (about 165 MB). A release build
 is much smaller (ask an AI assistant to add a release job with your own signing
 key, kept as GitHub secrets; never commit the key).
 
-## Improvements over the web page
+## The wrapper app: what it adds to the web page
 
 - **Offline.** No internet needed.
 - **No browser.** No address bar, no tabs. Full screen, locked to landscape,
@@ -40,9 +38,8 @@ key, kept as GitHub secrets; never commit the key).
   do not lose a run by touching Back.
 - **Saves** stay in the app's private storage.
 - **New app icon** (a tear falling into a golden well).
-- No long-press menus, no zoom, no text selection while playing.
 
-## How the build works
+## How the wrapper build works
 
 Two things are made fresh on each build, so the repository stays small:
 
@@ -55,7 +52,7 @@ Two things are made fresh on each build, so the repository stays small:
 Then GitHub builds the APK. If the web page moves, change `SOURCE_URL` in
 `tools/prepare_game.py`. When a new game version is online, start a new build.
 
-## Tested and not tested
+## Tested and not tested (wrapper)
 
 Tested: the debug APK builds and is signed; it contains the game file, the
 WebView plugin, the icon, the VIBRATE permission and the landscape setting;
@@ -64,18 +61,33 @@ the game scripts are byte-identical to the original download.
 Not tested: running the APK on a real phone. Check sound, saves and the Back
 button on your device.
 
+## The Godot remake (`godot_project/`)
+
+A real remake in GDScript: title screen, hero select, 8 heroes with the
+original stats, 3 floors with their themes, procedural rooms, 8 enemy types,
+3 bosses, melee and bow combat, dash, pickups, doors, portals, unlocks and a
+save file. All drawn in code, no image files.
+
+What is not in the remake yet: relics and item synergies, sound and music,
+shops and special rooms, more boss attacks, detailed hero sprites, and a
+build workflow for a remake APK. Details are in `godot_project/README.md`.
+
+Tests: `godot --headless --path godot_project -s res://tests/smoke.gd`
+(42 checks) and `... -s res://tests/draw_check.gd`.
+
 ## Project layout
 
 | Path | What it is |
 | --- | --- |
-| `project.godot` | Godot project settings |
-| `main.tscn`, `main.gd` | Loading screen; opens the game view |
+| `project.godot` | Wrapper app settings |
+| `main.tscn`, `main.gd` | Wrapper loading screen; opens the game view |
 | `addons/tearwell_bridge/` | Godot addon + prebuilt Android plugin |
 | `android-plugin/` | Source of the plugin (`TearwellBridge.java`) |
 | `art-src/*.svg` | App icon source |
 | `tools/` | Game download script and icon script |
-| `export_presets.cfg` | Android export settings |
-| `.github/workflows/android.yml` | Cloud APK build |
+| `export_presets.cfg` | Android export settings for the wrapper |
+| `.github/workflows/android.yml` | Cloud APK build (wrapper) |
+| `godot_project/` | The full Godot remake (own `project.godot`, scripts, tests) |
 
 ## Changing details
 
