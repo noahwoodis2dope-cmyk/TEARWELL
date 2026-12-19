@@ -24,10 +24,19 @@ jobs:
           java-version: "17"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK packages
-        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+        run: |
+          set -e
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMGR="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMGR" ]; then
+            echo "Android SDK command-line tools not found at $SDK"
+            exit 1
+          fi
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "$SDK/platform-tools" >> "$GITHUB_PATH"
+          yes | "$SDKMGR" --licenses > /dev/null || true
+          "$SDKMGR" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Install Godot 4.5.2 and export templates
         run: |
@@ -46,6 +55,15 @@ jobs:
           unzip -q "$RUNNER_TEMP/templates.tpz"
           mv templates/* .
           rmdir templates
+
+      - name: Build Android plugin (TearwellBridge)
+        run: |
+          set -e
+          curl -sSL -o "$RUNNER_TEMP/gradle.zip" "https://services.gradle.org/distributions/gradle-8.11.1-bin.zip"
+          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+          cd android-plugin
+          "$RUNNER_TEMP/gradle-8.11.1/bin/gradle" :plugin:assemble --no-daemon
+          ls -l ../addons/tearwell_bridge/bin/debug/TearwellBridge-debug.aar ../addons/tearwell_bridge/bin/release/TearwellBridge-release.aar
 
       - name: Prepare game file and app icons
         run: |
