@@ -1,0 +1,26 @@
+# Godot import cache and local export output
+.godot/
+build/
+*.import
+*.import.tmp
+
+# Made by the build (see tools/): not stored in git
+game/tearwell_game.html
+/icon.png
+/icon-192.png
+/icon-adaptive-432.png
+/icon-bg-432.png
+
+# Android build template (installed automatically, do not commit)
+android/build/
+
+# Gradle output for the Android plugin
+android-plugin/.gradle/
+android-plugin/build/
+android-plugin/plugin/build/
+android-plugin/local.properties
+android-plugin/addons/
+
+# Local helper files
+my_game_assets.zip
+art-src/icon-source.jpg
