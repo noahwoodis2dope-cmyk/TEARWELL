@@ -1,0 +1,53 @@
+plugins {
+	id 'com.android.library'
+}
+
+// Name used by Godot and by the addon export plugin.
+def pluginName = "TearwellBridge"
+def pluginPackageName = "com.tearwell.android"
+
+android {
+	namespace pluginPackageName
+	compileSdk 35
+
+	buildFeatures {
+		buildConfig = true
+	}
+
+	defaultConfig {
+		minSdk 24
+		manifestPlaceholders["godotPluginName"] = pluginName
+		manifestPlaceholders["godotPluginPackageName"] = pluginPackageName
+		buildConfigField "String", "GODOT_PLUGIN_NAME", "\"${pluginName}\""
+		setProperty("archivesBaseName", pluginName)
+	}
+
+	compileOptions {
+		sourceCompatibility JavaVersion.VERSION_17
+		targetCompatibility JavaVersion.VERSION_17
+	}
+}
+
+dependencies {
+	// Provided at runtime by the Godot Android app. Do not bundle it in the AAR.
+	compileOnly "org.godotengine:godot:4.5.2.stable"
+}
+
+// Copy the built AAR files into the Godot addon folder.
+def copyDebugAAR = tasks.register("copyDebugAAR", Copy) {
+	from("build/outputs/aar") {
+		include "${pluginName}-debug.aar"
+	}
+	into("../../addons/tearwell_bridge/bin/debug")
+}
+
+def copyReleaseAAR = tasks.register("copyReleaseAAR", Copy) {
+	from("build/outputs/aar") {
+		include "${pluginName}-release.aar"
+	}
+	into("../../addons/tearwell_bridge/bin/release")
+}
+
+tasks.named("assemble").configure {
+	finalizedBy(copyDebugAAR, copyReleaseAAR)
+}

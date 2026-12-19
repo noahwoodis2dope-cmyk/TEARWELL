@@ -1,0 +1,4 @@
+// Root build file for the TearwellBridge Android plugin.
+plugins {
+	id 'com.android.library' version '8.6.1' apply false
+}
