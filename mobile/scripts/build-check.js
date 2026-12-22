@@ -1,0 +1,1 @@
+const fs=require('fs');for(const f of ['www/index.html','www/style.css','www/game.js']){if(!fs.existsSync(f)||fs.statSync(f).size<100)throw Error('Missing app file: '+f)}const s=fs.readFileSync('www/game.js','utf8');if(!s.includes('class DungeonGame')||!s.includes('requestAnimationFrame'))throw Error('Runtime check failed');console.log('Tearwell validation passed');
