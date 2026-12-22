@@ -1,0 +1,1 @@
+const fs=require("fs"); for(const f of ["www/index.html","www/style.css","www/game.js"]) if(!fs.existsSync(f)) throw Error("Missing "+f); console.log("Tearwell build inputs verified");
