@@ -1,0 +1,1 @@
+{"name":"tearwell-mobile","version":"1.0.0","private":true,"scripts":{"build":"node scripts/build-check.js"},"dependencies":{"@capacitor/android":"6.2.1","@capacitor/core":"6.2.1"},"devDependencies":{"@capacitor/cli":"6.2.1"}}
