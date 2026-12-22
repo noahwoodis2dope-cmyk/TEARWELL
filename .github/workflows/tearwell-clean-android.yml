@@ -1,0 +1,40 @@
+name: Tearwell Android APK
+on:
+  push:
+    branches: [tearwell-clean-rebuild]
+    paths: ['mobile/**', '.github/workflows/tearwell-clean-android.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: tearwell-clean-rebuild
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install packages
+        working-directory: mobile
+        run: npm install
+      - name: Validate game
+        working-directory: mobile
+        run: npm run build
+      - name: Generate Android project
+        working-directory: mobile
+        run: npx cap add android
+      - name: Build APK
+        working-directory: mobile/android
+        run: ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tearwell-Android-${{ github.run_number }}
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
